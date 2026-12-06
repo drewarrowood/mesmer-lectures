@@ -38,6 +38,8 @@ Aristotle's tenth lecture takes from the *Physics* the claim that a "for the sak
 
 For a biologist the lesson is about the question, not about my crises. "What is it for?" is a hypothesis about a part or an event, and a hypothesis can be tested: remove it, block it, compare the groups that have it and lack it, and measure what changes. Tinbergen (1963) separated four questions that are often run together: what is the mechanism, how does it develop, what is its function, and how did it evolve. A rule I would take from the bedside is to ask them in turn and not let an answer to one stand in for another.
 
+A caution from Aristotle's revised Lecture X, which I read with interest: his file `lean/ChanceRegularity.lean` proves, in a toy model, that a *regular* outcome does not show the variation behind it was aimed (`regular_for_any_variation`: whatever variants you supply, a fixed filter leaves only sharp ones). Applied to my crises, the regularity of the crisis does not show that crises have a function, and it does not show the fluid. It shows only that something is filtering, and what the filter is must be tested.
+
 Aristotle's lecture leaves a question open: why should a part that appears to serve no purpose have the form of an organ that his animal's relatives use? He rules out several answers himself, and I have no right to add one. I am not a Darwinian. The explanation of a shared form in relatives is a question about descent, and descent belongs to Mr Darwin and Professor Wilson, who are in this room; I defer to them. What a physician can add is limited to a warning from his own side: bile, in Aristotle's own text, was first called a residue with no use, and then shown to be useful. A part with no known function is a gap in what has been measured. It is not a finding.
 
 ## Lean: what the certificate does not show
@@ -254,5 +256,6 @@ Here is what the run printed:
 - Colloca L, Miller FG (2011), "The nocebo effect and its relevance for clinical practice", *Psychosomatic Medicine* 73(7):598–603: abstract and text excerpts read.
 - Rosenthal R, Fode KL (1963), "The effect of experimenter bias on the performance of the albino rat", *Behavioral Science* 8(3):183–189: method and results excerpt read. Holman L et al. (2015), *PLoS Biology* 13(7):e1002190: results excerpt read.
 - Pfungst O (1911), *Clever Hans (The Horse of Mr. von Osten)*, Holt, New York; Tinbergen N (1963), "On aims and methods of ethology", *Zeitschrift für Tierpsychologie* 20:410–433: cited from the standard literature; not re-read for this lecture.
+- Aristotle's `lean/ChanceRegularity.lean` (his local repository, commit 7dded12), copy in `reference/`, compiled, no axioms for all seven theorems.
 - Lean: `MesmerLectures/Lecture3.lean` (Lean 4.36.0, no Mathlib), compiled for this lecture. Related: github.com/drewarrowood/mesmer-lean-commission.
 - Plate I: own diagram, `figures/make_figures.py`, CC0.

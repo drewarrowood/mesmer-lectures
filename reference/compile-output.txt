@@ -1,0 +1,12 @@
+== reference/AristotleChanceRegularity.lean (copy of aristotle-lectures commit 7dded12, lean/ChanceRegularity.lean)
+'ChanceRegularity.tooth_output_regular' does not depend on any axioms
+'ChanceRegularity.tooth_variation_unguided' does not depend on any axioms
+'ChanceRegularity.aristotle_step_fails' does not depend on any axioms
+'ChanceRegularity.regular_for_any_variation' does not depend on any axioms
+'ChanceRegularity.guided_route' does not depend on any axioms
+'ChanceRegularity.same_regularity_two_origins' does not depend on any axioms
+'ChanceRegularity.most_part_countermodel' does not depend on any axioms
+
+== reference/RussellBaroco.lean (copy of /workspace/russell-lean-check/Baroco.lean)
+'baroco' does not depend on any axioms
+'darapti' does not depend on any axioms

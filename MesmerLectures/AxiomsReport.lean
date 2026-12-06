@@ -1,3 +1,4 @@
+import MesmerLectures.Lecture1
 import MesmerLectures.Lecture2
 import MesmerLectures.Lecture3
 import MesmerLectures.Solutions
@@ -13,3 +14,7 @@ import MesmerLectures.Solutions
 #print axioms Lecture3.strict_imagination_fails_on_recorded3
 #print axioms Lecture3.sham_crisis_refutes_fluid
 #print axioms Solutions.L2.fluid_ignores_belief
+#print axioms Lecture2.baroco
+#print axioms Lecture2.tree_is_baroco
+#print axioms Lecture1.same_regularity_on_diagonal
+#print axioms Lecture1.worlds_differ_off_diagonal

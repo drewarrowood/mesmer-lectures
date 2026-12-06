@@ -1,0 +1,61 @@
+ℹ [2/14] Built MesmerLectures.Lecture1 (1.3s)
+info: MesmerLectures/Lecture1.lean:29:0: { magnetized := true, believed := true, crisis := true }
+info: MesmerLectures/Lecture1.lean:30:0: { magnetized := false, believed := true, crisis := true }
+info: MesmerLectures/Lecture1.lean:31:0: true
+info: MesmerLectures/Lecture1.lean:32:0: false
+info: MesmerLectures/Lecture1.lean:33:0: true
+info: MesmerLectures/Lecture1.lean:34:0: true
+info: MesmerLectures/Lecture1.lean:46:0: true
+info: MesmerLectures/Lecture1.lean:47:0: true
+info: MesmerLectures/Lecture1.lean:48:0: false
+info: MesmerLectures/Lecture1.lean:49:0: true
+info: MesmerLectures/Lecture1.lean:66:0: true
+info: MesmerLectures/Lecture1.lean:67:0: false
+info: MesmerLectures/Lecture1.lean:68:0: true
+info: MesmerLectures/Lecture1.lean:100:0: true
+info: MesmerLectures/Lecture1.lean:101:0: true
+ℹ [4/14] Built MesmerLectures.Lecture3 (1.7s)
+info: MesmerLectures/Lecture3.lean:139:0: 'Lecture3.unblinded_fits_both' does not depend on any axioms
+info: MesmerLectures/Lecture3.lean:140:0: 'Lecture3.diagonal_fits_both' does not depend on any axioms
+info: MesmerLectures/Lecture3.lean:141:0: 'Lecture3.miscoded_tree_refutes_imagination' does not depend on any axioms
+info: MesmerLectures/Lecture3.lean:142:0: 'Lecture3.strict_imagination_fails_on_recorded3' does not depend on any axioms
+info: MesmerLectures/Lecture3.lean:143:0: 'Lecture3.weak_imagination_holds' does not depend on any axioms
+info: MesmerLectures/Lecture3.lean:144:0: 'Lecture3.sham_crisis_refutes_fluid' does not depend on any axioms
+info: MesmerLectures/Lecture3.lean:145:0: 'Lecture3.blind_operator_cue_predicts_no_crisis' does not depend on any axioms
+info: MesmerLectures/Lecture3.lean:146:0: 'Lecture3.unblinded_operator_fits_both' does not depend on any axioms
+ℹ [6/14] Built MesmerLectures.Lecture2 (1.8s)
+info: MesmerLectures/Lecture2.lean:103:0: [(true, true, true, true), (true, false, true, false), (false, true, false, true), (false, false, false, false)]
+info: MesmerLectures/Lecture2.lean:144:0: 'Lecture2.fluid_refuted' does not depend on any axioms
+info: MesmerLectures/Lecture2.lean:145:0: 'Lecture2.fluid_refuted_simp' depends on axioms: [propext, Quot.sound]
+info: MesmerLectures/Lecture2.lean:146:0: 'Lecture2.fluid_refuted_by_hand' does not depend on any axioms
+info: MesmerLectures/Lecture2.lean:147:0: 'Lecture2.imagination_consistent' does not depend on any axioms
+info: MesmerLectures/Lecture2.lean:148:0: 'Lecture2.imagination_consistent_cases' depends on axioms: [propext]
+info: MesmerLectures/Lecture2.lean:149:0: 'Lecture2.effects_real' does not depend on any axioms
+info: MesmerLectures/Lecture2.lean:150:0: 'Lecture2.offdiagonal_separates' depends on axioms: [propext]
+info: MesmerLectures/Lecture2.lean:151:0: 'Lecture2.baroco' does not depend on any axioms
+info: MesmerLectures/Lecture2.lean:152:0: 'Lecture2.tree_is_baroco' does not depend on any axioms
+ℹ [8/14] Built MesmerLectures.Solutions (729ms)
+info: MesmerLectures/Solutions.lean:20:0: false
+info: MesmerLectures/Solutions.lean:21:0: true
+info: MesmerLectures/Solutions.lean:27:0: true
+info: MesmerLectures/Solutions.lean:28:0: false
+info: MesmerLectures/Solutions.lean:29:0: false
+info: MesmerLectures/Solutions.lean:64:0: 'Solutions.L2.imagination_ignores_magnetization' does not depend on any axioms
+info: MesmerLectures/Solutions.lean:65:0: 'Solutions.L2.fluid_ignores_belief' depends on axioms: [propext]
+ℹ [10/14] Built MesmerLectures.AxiomsReport (1.3s)
+info: MesmerLectures/AxiomsReport.lean:7:0: 'Lecture2.fluid_refuted' does not depend on any axioms
+info: MesmerLectures/AxiomsReport.lean:8:0: 'Lecture2.fluid_refuted_by_hand' does not depend on any axioms
+info: MesmerLectures/AxiomsReport.lean:9:0: 'Lecture2.imagination_consistent' does not depend on any axioms
+info: MesmerLectures/AxiomsReport.lean:10:0: 'Lecture2.effects_real' does not depend on any axioms
+info: MesmerLectures/AxiomsReport.lean:11:0: 'Lecture2.unmagnetized_crisis_refutes_fluid' does not depend on any axioms
+info: MesmerLectures/AxiomsReport.lean:12:0: 'Lecture2.offdiagonal_separates' depends on axioms: [propext]
+info: MesmerLectures/AxiomsReport.lean:13:0: 'Lecture3.unblinded_fits_both' does not depend on any axioms
+info: MesmerLectures/AxiomsReport.lean:14:0: 'Lecture3.strict_imagination_fails_on_recorded3' does not depend on any axioms
+info: MesmerLectures/AxiomsReport.lean:15:0: 'Lecture3.sham_crisis_refutes_fluid' does not depend on any axioms
+info: MesmerLectures/AxiomsReport.lean:16:0: 'Solutions.L2.fluid_ignores_belief' depends on axioms: [propext]
+info: MesmerLectures/AxiomsReport.lean:17:0: 'Lecture2.baroco' does not depend on any axioms
+info: MesmerLectures/AxiomsReport.lean:18:0: 'Lecture2.tree_is_baroco' does not depend on any axioms
+info: MesmerLectures/AxiomsReport.lean:19:0: 'Lecture1.same_regularity_on_diagonal' does not depend on any axioms
+info: MesmerLectures/AxiomsReport.lean:20:0: 'Lecture1.worlds_differ_off_diagonal' does not depend on any axioms
+✔ [12/14] Built MesmerLectures (603ms)
+Build completed successfully (14 jobs).

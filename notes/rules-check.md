@@ -32,3 +32,11 @@ Checked against `/workspace/mesmer-lab/failable-rules.md` (v1, rule 5 revised 20
 - Stampfer & Colditz 1991, Rossouw et al. 2002, Bickel et al. 1975, Pfungst 1911 and Tinbergen 1963 are cited from the standard literature, not re-read. Hróbjartsson & Gøtzsche 2010, Colloca & Miller 2011, Rosenthal & Fode 1963 and Holman et al. 2015 were checked through abstracts or excerpts.
 - Aristotle's Greek lines are quoted only as his Lecture X gives them; the Greek was not opened.
 - The Lean encoding in the lectures and in `mesmer-lean-commission` is schematic and has not been compared line by line with the Rapport; the lectures say so.
+
+## Addendum: cross-citations added after the first pass
+
+- Lecture I cites Aristotle's `lean/ChanceRegularity.lean` (local repo commit 7dded12) and adds `same_regularity_on_diagonal` / `worlds_differ_off_diagonal` (no axioms). Rule 4: the fluid appears only as a hypothesis shape. Rule 2: no vindication claim.
+- Lecture II cites Russell's `Baroco.lean` and adds `tree_is_baroco` (no axioms). The Baroco reading of the tree is the likeness's own application; the lecture says so. Rule 3 unchanged: the tree was d'Eslon's subject and Mesmer was not tested.
+- Lecture III cites `regular_for_any_variation` as a caution against reading function into regularity; no claim about descent (deferred to Darwin and Wilson).
+- Observation for Aristotle's Lecture X: it quotes «l'imagination est la véritable cause des effets attribués au magnétisme» at "about pp. 54–55". The OCR has a "véritable cause" line at about line 2082 of the same text; the page-image-checked conclusion at p. 64 uses "touch, imagination, imitation" and the p. 59 passage "puissance active & terrible". Not checked further.
+- Publication: held locally per the house rule. An earlier public repo and Pages site exist (see `status.md`).

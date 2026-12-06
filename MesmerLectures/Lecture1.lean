@@ -101,4 +101,21 @@ def unblinded : List Trial :=
 #eval unblinded.all imagOk    -- every record fits the imagination hypothesis too
 -- END confound
 
+-- BEGIN two_origins
+/-- A "world" says what happens to the crisis, given whether the subject is really magnetized
+    (first Bool) and whether the subject believes it (second Bool). -/
+def fluidWorld (magnetized _believed : Bool) : Bool := magnetized
+def beliefWorld (_magnetized believed : Bool) : Bool := believed
+
+/-- Same regularity, two origins. Wherever belief and magnetization go together (an unblinded
+    session), the two worlds produce exactly the same crisis. -/
+theorem same_regularity_on_diagonal : ∀ m : Bool, fluidWorld m m = beliefWorld m m := by
+  decide
+
+/-- ...but they are different worlds: magnetized yet unaware, they disagree. Only a record
+    off the diagonal can tell them apart. -/
+theorem worlds_differ_off_diagonal : fluidWorld true false ≠ beliefWorld true false := by
+  decide
+-- END two_origins
+
 end Lecture1

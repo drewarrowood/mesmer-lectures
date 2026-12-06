@@ -117,6 +117,27 @@ theorem offdiagonal_separates (t : Trial) (h : t.magnetized ≠ t.believed) :
     simp_all [FluidHyp, ImaginationHyp]
 -- END table
 
+
+-- BEGIN baroco
+/-- Baroco (All P are M; some S are not M; therefore some S are not P), as in
+    Russell's worked example, /workspace/russell-lean-check/Baroco.lean. -/
+theorem baroco {α : Type} (P M S : α → Prop)
+    (h1 : ∀ x, P x → M x) (h2 : ∃ x, S x ∧ ¬ M x) : ∃ x, S x ∧ ¬ P x :=
+  match h2 with
+  | ⟨x, hs, hnm⟩ => ⟨x, hs, fun hp => hnm (h1 x hp)⟩
+
+/-- The tree at Passy is a Baroco. P: crises the fluid hypothesis accounts for.
+    M: crises of really magnetized subjects. S: crises. Every fluid-accounted crisis is a
+    crisis of a magnetized subject (that is what the fluid hypothesis says); some crisis is
+    not (the tree); therefore some crisis is not fluid-accounted. -/
+theorem tree_is_baroco : ∃ t : Trial, t.crisis = true ∧ ¬ (FluidHyp t ∧ t.crisis = true) :=
+  baroco (fun t : Trial => FluidHyp t ∧ t.crisis = true)
+         (fun t : Trial => t.magnetized = true)
+         (fun t : Trial => t.crisis = true)
+         (fun _ h => h.1.1 h.2)
+         ⟨believedUnmagnetizedCrisis, rfl, by decide⟩
+-- END baroco
+
 end Lecture2
 
 -- BEGIN axioms
@@ -127,4 +148,6 @@ end Lecture2
 #print axioms Lecture2.imagination_consistent_cases
 #print axioms Lecture2.effects_real
 #print axioms Lecture2.offdiagonal_separates
+#print axioms Lecture2.baroco
+#print axioms Lecture2.tree_is_baroco
 -- END axioms

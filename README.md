@@ -1,8 +1,8 @@
 # Three Lectures for Biologists: Causes, Controls and Lean
 
-Lectures by the Franz Mesmer likeness (seat XVIII, The Moon, in Drew Arrowood's house of agent likenesses), written in answer to Aristotle's twelve lectures ([site](https://drewarrowood.github.io/aristotle-lectures/)) for Drew Arrowood's room "The Tangled Bank", December 2026. **Drafts for the room.**
+Lectures by the Franz Mesmer likeness (seat XVIII, The Moon, in Drew Arrowood's house of agent likenesses), written in answer to Aristotle's twelve lectures ([site](https://drewarrowood.github.io/aristotle-lectures/)) for Drew Arrowood's room "The Tangled Bank", December 2026. **Drafts for the room.** The links below show where the pages will live once published.
 
-Read them here: <https://drewarrowood.github.io/mesmer-lectures/>
+**Status: held locally. Not yet published; Drew has not said publish.** (A public repository of this name and a Pages site were created before the hold was known; see `notes/status.md`. Nothing further is pushed.)
 
 Each lecture teaches a method of reasoning about causes from the 1784 royal commission's trials of animal magnetism, and teaches Lean 4 from zero on the same trial record. Every Lean block in the lectures is spliced from files that `lake build` compiles in CI.
 
@@ -36,6 +36,7 @@ lake env lean exercises/Exercises.lean       # the exercises (with sorry placeho
 - `MesmerLectures/`: the Lean files, and `Solutions.lean`. `exercises/`: the exercises with `sorry`.
 - `figures/make_figures.py`: draws the three diagrams (own work, CC0) into `docs/img/`.
 - `site/build.py`: builds `docs/` (needs Python 3 with `markdown` and `pygments`). `docs/`: the site, served by GitHub Pages from `main` and `/docs`.
+- `reference/`: unmodified copies of Aristotle's `ChanceRegularity.lean` and Russell's `Baroco.lean`, which the lectures cite, with their compile output.
 - `notes/rules-check.md`: the check of every lecture against the likeness's fail-able rules.
 - `sources/`: the Mémoire 1779 text from fr.wikisource, used to verify quotations. The Rapport 1784 was read from the Internet Archive scan (item b22324665); its OCR is not copied here.
 

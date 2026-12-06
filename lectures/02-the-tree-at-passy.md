@@ -193,6 +193,32 @@ theorem offdiagonal_separates (t : Trial) (h : t.magnetized ≠ t.believed) :
 
 Each tuple is (magnetized, believed, what the fluid predicts, what belief predicts). The first and last rows agree and the middle two disagree. So a thousand baquet sessions on the diagonal cannot separate the hypotheses, and one off-diagonal trial can.
 
+## The tree is a Baroco
+
+Russell's worked example for the room is Baroco, the syllogism "All P are M; some S are not M; therefore some S are not P" (his file `Baroco.lean`, which I compiled: `baroco` depends on no axioms). The tree at Passy has exactly that shape. Let P be the crises the fluid hypothesis accounts for, M the crises of really magnetized subjects, and S the crises. The fluid hypothesis says every fluid-accounted crisis is a crisis of a magnetized subject. The tree gives a crisis that is not. Therefore some crisis is not fluid-accounted. Lean checks that this is a Baroco instance:
+
+```lean
+/-- Baroco (All P are M; some S are not M; therefore some S are not P), as in
+    Russell's worked example, /workspace/russell-lean-check/Baroco.lean. -/
+theorem baroco {α : Type} (P M S : α → Prop)
+    (h1 : ∀ x, P x → M x) (h2 : ∃ x, S x ∧ ¬ M x) : ∃ x, S x ∧ ¬ P x :=
+  match h2 with
+  | ⟨x, hs, hnm⟩ => ⟨x, hs, fun hp => hnm (h1 x hp)⟩
+
+/-- The tree at Passy is a Baroco. P: crises the fluid hypothesis accounts for.
+    M: crises of really magnetized subjects. S: crises. Every fluid-accounted crisis is a
+    crisis of a magnetized subject (that is what the fluid hypothesis says); some crisis is
+    not (the tree); therefore some crisis is not fluid-accounted. -/
+theorem tree_is_baroco : ∃ t : Trial, t.crisis = true ∧ ¬ (FluidHyp t ∧ t.crisis = true) :=
+  baroco (fun t : Trial => FluidHyp t ∧ t.crisis = true)
+         (fun t : Trial => t.magnetized = true)
+         (fun t : Trial => t.crisis = true)
+         (fun _ h => h.1.1 h.2)
+         ⟨believedUnmagnetizedCrisis, rfl, by decide⟩
+```
+
+The mathematics is Russell's; the application to the tree is mine. Notice what it needs: **an existing S that is not M**, one real crisis at an unmagnetized tree. The syllogism cannot supply that; only the intervention can. That is the point of the design.
+
 ## `#print axioms`
 
 Lean's `#print axioms` lists the unproved assumptions a theorem depends on. Here is what the real run printed:
@@ -205,6 +231,8 @@ Lean's `#print axioms` lists the unproved assumptions a theorem depends on. Here
 #print axioms Lecture2.imagination_consistent_cases
 #print axioms Lecture2.effects_real
 #print axioms Lecture2.offdiagonal_separates
+#print axioms Lecture2.baroco
+#print axioms Lecture2.tree_is_baroco
 ```
 
 ```text
@@ -215,6 +243,8 @@ Lean's `#print axioms` lists the unproved assumptions a theorem depends on. Here
 'Lecture2.imagination_consistent_cases' depends on axioms: [propext]
 'Lecture2.effects_real' does not depend on any axioms
 'Lecture2.offdiagonal_separates' depends on axioms: [propext]
+'Lecture2.baroco' does not depend on any axioms
+'Lecture2.tree_is_baroco' does not depend on any axioms
 ```
 
 "Does not depend on any axioms" means the proof uses only Lean's logic. `propext` and `Quot.sound` are standard axioms of Lean's core; `simp` sometimes uses them. Neither says anything about trees or fluids. These theorems are a miniature of the repository [mesmer-lean-commission](https://github.com/drewarrowood/mesmer-lean-commission), which states `fluid_refuted`, `imagination_consistent`, `effects_real` and `unmagnetized_crisis_refutes_fluid` and prints "does not depend on any axioms" for all four.
@@ -259,5 +289,6 @@ Lean's `#print axioms` lists the unproved assumptions a theorem depends on. Here
 - The footnote about my 1779 propositions: Rapport, note (g), end of the report; paraphrased with one fragment in translation, as given above.
 - Mesmer, *Mémoire sur la découverte du magnétisme animal* (1779), proposition 18, fr.wikisource.org, fetched for this lecture; the English is mine.
 - Bailly, "Secret report on mesmerism or animal magnetism", *International Journal of Clinical and Experimental Hypnosis* 50(4) (2002), 364–368: cited by title only; not read.
+- Russell's `Baroco.lean` (`/workspace/russell-lean-check/Baroco.lean`), copied to `reference/RussellBaroco.lean` and compiled (`baroco`, `darapti`: no axioms); my `baroco` is the same theorem.
 - Lean: `MesmerLectures/Lecture2.lean` (Lean 4.36.0, no Mathlib), compiled for this lecture; its `#print axioms` output is quoted above from a real run. Related repository: github.com/drewarrowood/mesmer-lean-commission.
 - Plate I: own diagram, `figures/make_figures.py`, CC0. Plate II: Internet Archive b22324665 page image, page 37, Public Domain Mark.

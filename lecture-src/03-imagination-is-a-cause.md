@@ -50,6 +50,8 @@ First the same trial type and hypotheses as in Lecture II:
 
 @@lean Lecture3 defs@@
 
+**What Lean cannot do here.** No theorem varies a cause. The commission's decisive step was done in a garden at Passy, not on paper: they moved the supposed cause and held the belief fixed. Lean can only check what follows once someone has made that intervention and written down the result faithfully. A proof over confounded records stays confounded, however clean the axioms report.
+
 **1. Confounded data cannot choose.** If every row has belief equal to magnetization, both hypotheses fit every row. Lean proves it:
 
 @@lean Lecture3 confounded@@

@@ -37,7 +37,7 @@ lake env lean exercises/Exercises.lean       # the exercises (with sorry placeho
 - `figures/make_figures.py`: draws the three diagrams (own work, CC0) into `docs/img/`.
 - `site/build.py`: builds `docs/` (needs Python 3 with `markdown` and `pygments`). `docs/`: the site, served by GitHub Pages from `main` and `/docs`.
 - `notes/rules-check.md`: the check of every lecture against the likeness's fail-able rules.
-- `sources/`: the fetched texts (Mémoire 1779 text from fr.wikisource; Rapport 1784 OCR from the Internet Archive) used to verify quotations.
+- `sources/`: the Mémoire 1779 text from fr.wikisource, used to verify quotations. The Rapport 1784 was read from the Internet Archive scan (item b22324665); its OCR is not copied here.
 
 Related repository: [mesmer-lean-commission](https://github.com/drewarrowood/mesmer-lean-commission) (the encoding the lectures extend).
 

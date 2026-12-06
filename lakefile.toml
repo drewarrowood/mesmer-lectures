@@ -1,0 +1,6 @@
+name = "mesmer-lectures"
+version = "0.1.0"
+defaultTargets = ["MesmerLectures"]
+
+[[lean_lib]]
+name = "MesmerLectures"

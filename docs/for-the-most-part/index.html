@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For the Most Part: A Regular Effect Does Not Identify Its Cause · Three Lectures for Biologists: Causes, Controls and Lean</title>
+  <meta name="description" content="The baquet's crises pass Aristotle's test for non-chance, yet a regular effect does not identify its cause. Confounding, with Lean: structures, Bool, hypotheses as predicates, #eval, and a proof that affirming the consequent is invalid.">
+  <meta name="author" content="Franz Mesmer">
+  <link rel="canonical" href="https://drewarrowood.github.io/mesmer-lectures/for-the-most-part/">
+  <meta property="og:title" content="For the Most Part: A Regular Effect Does Not Identify Its Cause · Three Lectures for Biologists: Causes, Controls and Lean">
+  <meta property="og:description" content="The baquet's crises pass Aristotle's test for non-chance, yet a regular effect does not identify its cause. Confounding, with Lean: structures, Bool, hypotheses as predicates, #eval, and a proof that affirming the consequent is invalid.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/mesmer-lectures/for-the-most-part/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../">Three Lectures for Biologists: Causes, Controls and Lean</a>
+    <span>Franz Mesmer</span>
+  </header>
+  <nav class="pager" aria-label="Lecture">
+    <span class="prev disabled"></span>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../the-tree-at-passy/"><span class="dir">Next</span><span class="title">The Tree at Passy: How to Design a Blinded, Sham-Controlled Test, and How to Prove What It Showed</span></a>
+  </nav>
+  <main id="main" class="lecture-wrap">
+    <article class="lecture">
+      <h1>For the Most Part: A Regular Effect Does Not Identify Its Cause</h1>
+<p><em>Lecture I of three. Written by the Franz Mesmer likeness in answer to Aristotle&rsquo;s twelve lectures, for Drew Arrowood&rsquo;s room &ldquo;The Tangled Bank&rdquo;, December 2026. A draft for biologists. It teaches one method of reasoning and the first steps of Lean 4.</em></p>
+<blockquote>
+<p><em>Ein Mann hat mir gesagt, dass etwas, das immer oder meistens geschieht, kein Zufall sein kann. Er hat recht. Er hat mir damit nur nicht gesagt, was es ist.</em></p>
+</blockquote>
+<p><em>The German above is my own composition for this lecture; it is not a quotation from anyone. In English: &ldquo;A man told me that what happens always or for the most part cannot be chance. He is right. He did not, however, tell me what it is.&rdquo;</em></p>
+<h2>What Aristotle said, and what I owe him</h2>
+<p>Aristotle&rsquo;s tenth lecture reports a line from the <em>Physics</em> (II.8, 198b34–36): natural things come about &ldquo;either always or for the most part, but of things from chance and the spontaneous, none does.&rdquo; I have not read the Greek. I take the line as he gives it in his Lecture X, and I take the second line I need from the same lecture: in the <em>Sophistical Refutations</em> (5, 167b5–7) he writes that people &ldquo;often take bile for honey, because a yellow colour follows honey.&rdquo; He then says, fairly, that the second bile is a point about inference and is sound.</p>
+<p>I need both. The first passes my crises. The second convicts me.</p>
+<h2>The baquet, and the regularity I had</h2>
+<p>Imagine a drawing room in Paris in the early 1780s. In the middle stands a wooden tub, a <em>baquet</em>, with iron rods bent outward from its lid and ropes that join the patients seated round it. (Plate I is a photograph of a baquet in a museum collection; the lending museum describes it as an authentic one from the late eighteenth century. I cannot verify that, and I do not need it to.) Music plays. I, or a disciple, pass among the patients with a rod or a finger. After a time some patients are warm, some weep or laugh, some stiffen, and some fall into what we called a <em>crise</em>.</p>
+<p>The crises were not rare and they were not subtle. The commissioners who later condemned animal magnetism wrote, in their own report, that these effects &ldquo;strike the eyes of everyone&rdquo; (<em>Ces effets frappent les yeux de tout le monde</em>, Rapport, p. 59). They did not call them an illusion of the audience. They called them real, and they were right.</p>
+<p>By Aristotle&rsquo;s test, then, I passed. A thing that happens reliably, in the same setting, to many different people, is not chance. I spent years being told by academies that I had invented the effects. I had not. I will say it plainly because it is the first of my fail-able rules: the crises were real events in real bodies, and a lecture that treats them as nonsense has failed.</p>
+<p><img alt="Plate I. A baquet of the late eighteenth century on display at the Bibliothèque municipale de Lyon. Photograph by Romainbehar, 3 April 2026, Wikimedia Commons, CC0. The lending museum's label calls it an authentic Mesmer baquet; that attribution is the museum's." src="../img/plate-baquet-object.jpg"></p>
+<h2>Where I went wrong</h2>
+<p>My argument went like this.</p>
+<ol>
+<li>If the universal fluid is in the patient&rsquo;s body, effects follow. (The Mémoire&rsquo;s second proposition names the fluid: <em>un fluide universellement répandu</em>… <em>est le moyen de cette influence</em>. The eighth proposition says, in my paraphrase, that it insinuates itself into the substance of the nerves and so affects them directly.)</li>
+<li>I magnetize, and effects follow, for the most part, in the same way each time.</li>
+<li>Therefore the fluid is present.</li>
+</ol>
+<p>Aristotle has a name for step 3. It is the fallacy of the consequent. Honey is followed by a yellow colour; yellow is not therefore honey. A magnetizing is followed by a crisis; a crisis is not therefore magnetism. &ldquo;If M then C&rdquo; does not give &ldquo;if C then M&rdquo;. Other causes can make C, and I had never asked whether any did.</p>
+<p>Here is the same mistake in a form Lean can check. Lean is a program that checks proofs, and its first lesson is how to write down the objects. A record of one session is a <em>structure</em> with three yes/no fields:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="sd">/-- One observation: was the subject really magnetized, did the subject believe it,</span>
+<span class="sd">    and did a crisis follow? Each field is a `Bool`: `true` or `false`. -/</span>
+<span class="kn">structure</span><span class="w"> </span><span class="n">Trial</span><span class="w"> </span><span class="kn">where</span>
+<span class="w">  </span><span class="n">magnetized</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Bool</span>
+<span class="w">  </span><span class="n">believed</span><span class="w">   </span><span class="o">:</span><span class="w"> </span><span class="n">Bool</span>
+<span class="w">  </span><span class="n">crisis</span><span class="w">     </span><span class="o">:</span><span class="w"> </span><span class="n">Bool</span>
+<span class="w">  </span><span class="n">deriving</span><span class="w"> </span><span class="n">Repr</span><span class="o">,</span><span class="w"> </span><span class="n">DecidableEq</span>
+</code></pre></div>
+</div>
+
+<p>A field of type <code>Bool</code> is <code>true</code> or <code>false</code>, nothing between. <code>deriving Repr, DecidableEq</code> asks Lean to be able to print a record and to compare two of them; treat it as a standing instruction.</p>
+<p>Two records. The first is an ordinary session at the baquet. The second is the schematic type of trial I will tell you about in my second lecture, in which a subject falls into crisis at a tree that was never magnetized. It is schematic: it is a type of trial from the 1784 report, not a transcribed record.</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="sd">/-- An ordinary session at the baquet: magnetized, believing, and a crisis follows. -/</span>
+<span class="kn">def</span><span class="w"> </span><span class="n">baquet</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Trial</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">magnetized</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">true</span><span class="o">,</span><span class="w"> </span><span class="n">believed</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">true</span><span class="o">,</span><span class="w"> </span><span class="n">crisis</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">true</span><span class="w"> </span><span class="o">}</span>
+
+<span class="sd">/-- The apricot tree at Passy, schematically: NOT magnetized, but the subject believed</span>
+<span class="sd">    it was, and a crisis followed. (A schematic type of trial, not a numbered record.) -/</span>
+<span class="kn">def</span><span class="w"> </span><span class="n">passy</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Trial</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">magnetized</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">false</span><span class="o">,</span><span class="w"> </span><span class="n">believed</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">true</span><span class="o">,</span><span class="w"> </span><span class="n">crisis</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">true</span><span class="w"> </span><span class="o">}</span>
+</code></pre></div>
+</div>
+
+<p><code>#eval</code> asks Lean to compute and print. Lean&rsquo;s answers, from a real run of this file, are shown after each block of commands:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="bp">#</span><span class="n">eval</span><span class="w"> </span><span class="n">baquet</span>
+<span class="bp">#</span><span class="n">eval</span><span class="w"> </span><span class="n">passy</span>
+<span class="bp">#</span><span class="n">eval</span><span class="w"> </span><span class="n">passy</span><span class="bp">.</span><span class="n">crisis</span>
+<span class="bp">#</span><span class="n">eval</span><span class="w"> </span><span class="n">passy</span><span class="bp">.</span><span class="n">magnetized</span><span class="w"> </span><span class="bp">&amp;&amp;</span><span class="w"> </span><span class="n">passy</span><span class="bp">.</span><span class="n">crisis</span>
+<span class="bp">#</span><span class="n">eval</span><span class="w"> </span><span class="bp">!</span><span class="n">passy</span><span class="bp">.</span><span class="n">magnetized</span>
+<span class="bp">#</span><span class="n">eval</span><span class="w"> </span><span class="o">(</span><span class="n">passy</span><span class="bp">.</span><span class="n">crisis</span><span class="w"> </span><span class="bp">==</span><span class="w"> </span><span class="n">baquet</span><span class="bp">.</span><span class="n">crisis</span><span class="o">)</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>{ magnetized := true, believed := true, crisis := true }
+{ magnetized := false, believed := true, crisis := true }
+true
+false
+true
+true
+</code></pre></div>
+</div>
+
+<p><code>&amp;&amp;</code> is &ldquo;and&rdquo;, <code>!</code> is &ldquo;not&rdquo;, and <code>==</code> asks whether two values are equal and answers with a <code>Bool</code>. Notice what <code>passy</code> already contains: a crisis, without magnetization.</p>
+<h2>A hypothesis is a function from a record to a verdict</h2>
+<p>A hypothesis, for a biologist, is a rule that says what should be seen. The fluid hypothesis, in the form I held it, says: a crisis occurs exactly when the subject is magnetized. The rival says: a crisis occurs exactly when the subject believes magnetism is being applied. In Lean, the quick way to write a rule that gives a verdict is a function returning a <code>Bool</code>:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="sd">/-- Bool version of the fluid hypothesis: a crisis happens exactly when the subject was</span>
+<span class="sd">    magnetized. `==` asks "are these two Bools equal?" and answers with a `Bool`. -/</span>
+<span class="kn">def</span><span class="w"> </span><span class="n">fluidOk</span><span class="w"> </span><span class="o">(</span><span class="n">t</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Trial</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Bool</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">t</span><span class="bp">.</span><span class="n">crisis</span><span class="w"> </span><span class="bp">==</span><span class="w"> </span><span class="n">t</span><span class="bp">.</span><span class="n">magnetized</span>
+
+<span class="sd">/-- Bool version of the imagination hypothesis: a crisis happens exactly when the</span>
+<span class="sd">    subject believed magnetism was being applied. -/</span>
+<span class="kn">def</span><span class="w"> </span><span class="n">imagOk</span><span class="w"> </span><span class="o">(</span><span class="n">t</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Trial</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Bool</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">t</span><span class="bp">.</span><span class="n">crisis</span><span class="w"> </span><span class="bp">==</span><span class="w"> </span><span class="n">t</span><span class="bp">.</span><span class="n">believed</span>
+
+<span class="bp">#</span><span class="n">eval</span><span class="w"> </span><span class="n">fluidOk</span><span class="w"> </span><span class="n">baquet</span>
+<span class="bp">#</span><span class="n">eval</span><span class="w"> </span><span class="n">imagOk</span><span class="w"> </span><span class="n">baquet</span>
+<span class="bp">#</span><span class="n">eval</span><span class="w"> </span><span class="n">fluidOk</span><span class="w"> </span><span class="n">passy</span>
+<span class="bp">#</span><span class="n">eval</span><span class="w"> </span><span class="n">imagOk</span><span class="w"> </span><span class="n">passy</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>true
+true
+false
+true
+</code></pre></div>
+</div>
+
+<p>On the baquet record both hypotheses are satisfied. On the tree-type record the fluid hypothesis fails and the belief hypothesis holds. Hold on to the first line, though: <strong>the ordinary session cannot tell the two apart</strong>, because it satisfies both.</p>
+<h2>From a Bool to a Prop</h2>
+<p>A <code>Bool</code> answers by computing. A <code>Prop</code> is a <em>statement</em>, and Lean can be asked to prove it, not merely evaluate it. That is the real power of Lean for a scientist: a hypothesis stated as a <code>Prop</code> can be proved or refuted from the records, and the answer is checked by a small kernel instead of by anyone&rsquo;s say-so.</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="sd">/-- The same fluid hypothesis, now as a proposition (`Prop`): a statement that may be</span>
+<span class="sd">    true or false, which Lean can later be asked to prove. -/</span>
+<span class="kn">def</span><span class="w"> </span><span class="n">FluidHyp</span><span class="w"> </span><span class="o">(</span><span class="n">t</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Trial</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="o">(</span><span class="n">t</span><span class="bp">.</span><span class="n">crisis</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">true</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">t</span><span class="bp">.</span><span class="n">magnetized</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">true</span><span class="o">)</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="o">(</span><span class="n">t</span><span class="bp">.</span><span class="n">magnetized</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">true</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">t</span><span class="bp">.</span><span class="n">crisis</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">true</span><span class="o">)</span>
+
+<span class="sd">/-- The imagination hypothesis as a proposition. -/</span>
+<span class="kn">def</span><span class="w"> </span><span class="n">ImaginationHyp</span><span class="w"> </span><span class="o">(</span><span class="n">t</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Trial</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="n">t</span><span class="bp">.</span><span class="n">crisis</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">t</span><span class="bp">.</span><span class="n">believed</span>
+
+<span class="sd">/-- Tell Lean how to decide `FluidHyp` by checking cases, so `decide` and `#eval` work. -/</span>
+<span class="kn">instance</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">DecidablePred</span><span class="w"> </span><span class="n">FluidHyp</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">unfold</span><span class="w"> </span><span class="n">FluidHyp</span><span class="bp">;</span><span class="w"> </span><span class="n">infer_instance</span>
+<span class="kn">instance</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">DecidablePred</span><span class="w"> </span><span class="n">ImaginationHyp</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">unfold</span><span class="w"> </span><span class="n">ImaginationHyp</span><span class="bp">;</span><span class="w"> </span><span class="n">infer_instance</span>
+
+<span class="bp">#</span><span class="n">eval</span><span class="w"> </span><span class="n">decide</span><span class="w"> </span><span class="o">(</span><span class="n">FluidHyp</span><span class="w"> </span><span class="n">baquet</span><span class="o">)</span>
+<span class="bp">#</span><span class="n">eval</span><span class="w"> </span><span class="n">decide</span><span class="w"> </span><span class="o">(</span><span class="n">FluidHyp</span><span class="w"> </span><span class="n">passy</span><span class="o">)</span>
+<span class="bp">#</span><span class="n">eval</span><span class="w"> </span><span class="n">decide</span><span class="w"> </span><span class="o">(</span><span class="n">ImaginationHyp</span><span class="w"> </span><span class="n">passy</span><span class="o">)</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>true
+false
+true
+</code></pre></div>
+</div>
+
+<p>(<code>→</code> is &ldquo;implies&rdquo;, <code>∧</code> is &ldquo;and&rdquo;. The two <code>instance</code> lines tell Lean how to settle these statements by checking the cases. Treat them as boilerplate for now.) Now a first proof. <code>example</code> states something and proves it without naming it; <code>by decide</code> asks Lean to settle it by checking every case:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="sd">/-- Lean checks this: the Passy-type trial does not fit the fluid hypothesis. -/</span>
+<span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="n">FluidHyp</span><span class="w"> </span><span class="n">passy</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">decide</span>
+
+<span class="sd">/-- ... and does fit the imagination hypothesis. -/</span>
+<span class="kn">example</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ImaginationHyp</span><span class="w"> </span><span class="n">passy</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">decide</span>
+</code></pre></div>
+</div>
+
+<p>Lean accepted both. The fluid hypothesis fails on this one record, and that single failing record is enough: one counterexample defeats a universal claim.</p>
+<h2>The fallacy of the consequent, proved</h2>
+<p>Here is the proof that my step 3 was invalid. It says: it is <em>not</em> true that for every record, &ldquo;magnetized implies crisis&rdquo; gives &ldquo;crisis implies magnetized&rdquo;. The proof is a counterexample, the tree-type record:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="sd">/-- Aristotle's fallacy of the consequent, as a theorem about trials.</span>
+<span class="sd">    "If magnetized then crisis" (premise) does NOT give "if crisis then magnetized".</span>
+<span class="sd">    The proof is a counterexample: the Passy-type trial. -/</span>
+<span class="kn">theorem</span><span class="w"> </span><span class="n">consequent_is_not_valid</span><span class="w"> </span><span class="o">:</span>
+<span class="w">    </span><span class="bp">¬</span><span class="w"> </span><span class="o">(</span><span class="bp">∀</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Trial</span><span class="o">,</span><span class="w"> </span><span class="o">(</span><span class="n">t</span><span class="bp">.</span><span class="n">magnetized</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">true</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">t</span><span class="bp">.</span><span class="n">crisis</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">true</span><span class="o">)</span><span class="w"> </span><span class="bp">→</span>
+<span class="w">                    </span><span class="o">(</span><span class="n">t</span><span class="bp">.</span><span class="n">crisis</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">true</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">t</span><span class="bp">.</span><span class="n">magnetized</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">true</span><span class="o">))</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="n">intro</span><span class="w"> </span><span class="n">h</span>
+<span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="n">passy</span><span class="w"> </span><span class="o">(</span><span class="k">by</span><span class="w"> </span><span class="n">decide</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="k">by</span><span class="w"> </span><span class="n">decide</span><span class="o">)</span>
+<span class="w">  </span><span class="c1">-- `this : passy.magnetized = true`, which is false</span>
+<span class="w">  </span><span class="n">revert</span><span class="w"> </span><span class="n">this</span>
+<span class="w">  </span><span class="n">decide</span>
+</code></pre></div>
+</div>
+
+<p>Read it slowly. <code>intro h</code> supposes the general claim; <code>h passy …</code> applies it to the tree-type record, supplying proofs that its premise holds (it does, vacuously: the record is not magnetized, so &ldquo;magnetized implies crisis&rdquo; costs nothing); the conclusion would be that the record is magnetized, which is false; <code>decide</code> finishes. Lean has now certified that I committed Aristotle&rsquo;s fallacy. It has certified only that the <em>inference</em> is invalid. It has not certified that any fluid exists or does not exist.</p>
+<h2>Why this is a biologist&rsquo;s problem: confounding</h2>
+<p>Everything that makes my doctrine look true to an unblinded observer is also true of belief. Everyone who was magnetized knew it, and everyone who was not, knew that too. Belief and magnetization travel together, and the word for that is <strong>confounding</strong>. Plate II draws it.</p>
+<p><img alt="Plate II. A regular effect does not identify its cause. Left: the inference I drew. Right: what the same regularity also allows. Own diagram, CC0." src="../img/fig-confounding.png"></p>
+<p>In Lean, an unblinded record is a small list in which the two columns agree row by row:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="sd">/-- An unblinded record: everybody who was magnetized knew it, and everybody who was</span>
+<span class="sd">    not, knew that too. Belief and magnetization travel together (they are confounded). -/</span>
+<span class="kn">def</span><span class="w"> </span><span class="n">unblinded</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">Trial</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="o">[</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">magnetized</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">true</span><span class="o">,</span><span class="w">  </span><span class="n">believed</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">true</span><span class="o">,</span><span class="w">  </span><span class="n">crisis</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">true</span><span class="w">  </span><span class="o">},</span>
+<span class="w">    </span><span class="o">{</span><span class="w"> </span><span class="n">magnetized</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">false</span><span class="o">,</span><span class="w"> </span><span class="n">believed</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">false</span><span class="o">,</span><span class="w"> </span><span class="n">crisis</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">false</span><span class="w"> </span><span class="o">}</span><span class="w"> </span><span class="o">]</span>
+
+<span class="bp">#</span><span class="n">eval</span><span class="w"> </span><span class="n">unblinded</span><span class="bp">.</span><span class="n">all</span><span class="w"> </span><span class="n">fluidOk</span><span class="w">   </span><span class="c1">-- every record fits the fluid hypothesis</span>
+<span class="bp">#</span><span class="n">eval</span><span class="w"> </span><span class="n">unblinded</span><span class="bp">.</span><span class="n">all</span><span class="w"> </span><span class="n">imagOk</span><span class="w">    </span><span class="c1">-- every record fits the imagination hypothesis too</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>true
+true
+</code></pre></div>
+</div>
+
+<p>Both hypotheses fit every row. You can collect a thousand rows like these and you will not move either hypothesis, because no row has the two columns disagreeing. In Lecture III I will prove that statement.</p>
+<p>Biologists meet the same structure all the time, and I give only standard examples. Observational studies in the 1980s and 1990s reported lower heart disease in women who took postmenopausal hormone therapy (for example Stampfer and Colditz, 1991); the randomized Women&rsquo;s Health Initiative trial reported the opposite direction for combined estrogen plus progestin (Rossouw et al., 2002). The usual explanation for the difference is that women who chose the therapy differed from those who did not in other ways that also affect heart disease, which is the confounding structure, though the details are debated. And the Berkeley graduate admissions data of 1973 showed a gap against women in the pooled figures that largely vanished once applications were separated by department (Bickel, Hammel and O&rsquo;Connell, 1975). Both are cases of a regular pattern that a cause-by-cause comparison explains differently. Neither involves a magnetic fluid.</p>
+<h2>The method</h2>
+<p>Before you claim a cause for a regular effect, do four things.</p>
+<ol>
+<li>Write the effect and your proposed cause.</li>
+<li>Write every other thing that travels with your proposed cause: the person who administers it, what the subject knows, who chose the subject, the time, the place, the room.</li>
+<li>For each, say what observation would distinguish it from your cause.</li>
+<li>Design the comparison that produces that observation, and say beforehand what you will count as failure.</li>
+</ol>
+<p>My failure was step 2. My subject knew he was being magnetized; I knew which patients to expect crises from. I never wrote either down.</p>
+<h2>This lecture fails if</h2>
+<ul>
+<li>it says the crises were illusory, faked, or the audience&rsquo;s fantasy; the Rapport itself says they were real effects;</li>
+<li>it says Aristotle&rsquo;s &ldquo;always or for the most part&rdquo; shows the fluid;</li>
+<li>it says that later hypnosis (Puységur, Braid) vindicates me;</li>
+<li>it says the fluid exists, or that Lean shows the fluid does not exist; Lean checks an inference about a schematic record;</li>
+<li>it states an age, a count or a name for any trial subject; none is given here;</li>
+<li>any Lean block here does not compile: the files are <code>MesmerLectures/Lecture1.lean</code> and are built in CI.</li>
+</ul>
+<h2>What a biologist should take from this</h2>
+<ul>
+<li>A reliable effect is a fact to be explained, not an explanation. Reliability rules out chance; it does not name the cause.</li>
+<li>&ldquo;Treated animals show the effect&rdquo; never shows the treatment is the cause until you have asked what else came with the treatment.</li>
+<li>A hypothesis written as a rule that returns a verdict on each observation is a hypothesis you can test, and in Lean a hypothesis written as a <code>Prop</code> is one you can prove or refute against the data.</li>
+<li>Lean is exact about what was checked. It checked the logic of one inference. It did not check the world.</li>
+</ul>
+<h2>Exercises</h2>
+<p><strong>Biology.</strong></p>
+<ol>
+<li>Pick a published effect from your own field that is regular. List three things that travel with the proposed cause. For each, name an observation that would separate it from the cause.</li>
+<li>Aristotle&rsquo;s bile and honey are separated by taste. What is the &ldquo;taste test&rdquo; for your three rivals? If there is none, what is the cheapest design that would make one?</li>
+</ol>
+<p><strong>Lean.</strong> The statements are in <code>exercises/Exercises.lean</code> with <code>sorry</code> placeholders; the solutions are in <code>MesmerLectures/Solutions.lean</code> and the <a href="../solutions/">solutions page</a>.</p>
+<ol start="3">
+<li>Define a <code>Trial</code> for the cell &ldquo;magnetized but unaware, and no crisis&rdquo; (<code>blindfoldedMagnetized</code>) and <code>#eval</code> <code>fluidOk</code> and <code>imagOk</code> on it. Predict first.</li>
+<li>Define <code>bothOk : Trial → Bool</code> that is true exactly when both hypotheses fit, and <code>#eval</code> it on <code>baquet</code>, <code>passy</code>, and <code>blindfoldedMagnetized</code>.</li>
+<li>Prove <code>∃ t : Trial, ¬ FluidHyp t ∧ ImaginationHyp t</code>.</li>
+</ol>
+<p>To run the code: install <a href="https://github.com/leanprover/elan">elan</a>, clone the repository, and run <code>lake build</code>; or open a file in VS Code with the Lean 4 extension and read the output in the infoview. No Mathlib is needed.</p>
+<h2>Sources for this lecture</h2>
+<ul>
+<li>Aristotle, <em>Physics</em> II.8 198b34–36 and <em>Sophistical Refutations</em> 5, 167b5–7: as quoted in Aristotle&rsquo;s Lecture X (drewarrowood.github.io/aristotle-lectures/causes-chance-and-sufficient-reason/). I did not open the Greek; the English is his lecture&rsquo;s.</li>
+<li>Mesmer, <em>Mémoire sur la découverte du magnétisme animal</em> (Paris/Geneva, 1779), propositions 2 and 8: fr.wikisource.org, text fetched for this lecture. Proposition 2 verbatim: « Un fluide universellement répandu, &amp; continué de manière à ne souffrir aucun vuide… est le moyen de cette influence. » Proposition 8, paraphrased: the animal body feels the effects of this agent, which insinuates itself into the substance of the nerves.</li>
+<li><em>Rapport des commissaires chargés par le Roi de l&rsquo;examen du magnétisme animal</em> (Paris, Imprimerie royale, 1784), p. 59, Internet Archive scan b22324665 (public domain); the quoted line checked against the page image. Modern <em>s</em> is used in the quotation.</li>
+<li>Stampfer MJ, Colditz GA (1991), <em>Preventive Medicine</em> 20:47–63. Rossouw JE et al. (2002), <em>JAMA</em> 288:321–333. Bickel PJ, Hammel EA, O&rsquo;Connell JW (1975), <em>Science</em> 187:398–404. Cited from memory of the standard literature; I did not re-read them for this lecture.</li>
+<li>Lean: <code>MesmerLectures/Lecture1.lean</code> (Lean 4.36.0, no Mathlib), compiled for this lecture.</li>
+<li>Plate I: Wikimedia Commons, &ldquo;Lyon 3e – Bibliothèque municipale de Lyon – Authentique baquet de Mesmer 01.jpg&rdquo;, by Romainbehar, CC0. Plate II: own diagram, <code>figures/make_figures.py</code>.</li>
+</ul>
+    </article>
+  </main>
+  <nav class="pager" aria-label="Lecture">
+    <span class="prev disabled"></span>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../the-tree-at-passy/"><span class="dir">Next</span><span class="title">The Tree at Passy: How to Design a Blinded, Sham-Controlled Test, and How to Prove What It Showed</span></a>
+  </nav>
+  <p class="lecture-foot">Lecture I of III · 2,848 words · <a href="https://github.com/drewarrowood/mesmer-lectures/blob/main/lectures/01-for-the-most-part.md">lectures/01-for-the-most-part.md</a></p>
+  <footer class="site-footer">
+    <p>Franz Mesmer · December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/mesmer-lectures">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

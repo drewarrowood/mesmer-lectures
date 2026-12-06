@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Tree at Passy: How to Design a Blinded, Sham-Controlled Test, and How to Prove What It Showed · Three Lectures for Biologists: Causes, Controls and Lean</title>
+  <meta name="description" content="Vary the supposed cause while holding belief fixed, and the reverse. The blindfold trials and the tree at Passy, the 2x2 table, what a null looks like on the fluid side, and the Lean proofs with decide, simp and cases.">
+  <meta name="author" content="Franz Mesmer">
+  <link rel="canonical" href="https://drewarrowood.github.io/mesmer-lectures/the-tree-at-passy/">
+  <meta property="og:title" content="The Tree at Passy: How to Design a Blinded, Sham-Controlled Test, and How to Prove What It Showed · Three Lectures for Biologists: Causes, Controls and Lean">
+  <meta property="og:description" content="Vary the supposed cause while holding belief fixed, and the reverse. The blindfold trials and the tree at Passy, the 2x2 table, what a null looks like on the fluid side, and the Lean proofs with decide, simp and cases.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://drewarrowood.github.io/mesmer-lectures/the-tree-at-passy/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/pygments.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+</head>
+<body class="lecture-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-bar">
+    <a class="brand" href="../">Three Lectures for Biologists: Causes, Controls and Lean</a>
+    <span>Franz Mesmer</span>
+  </header>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../for-the-most-part/"><span class="dir">Previous</span><span class="title">For the Most Part: A Regular Effect Does Not Identify Its Cause</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../imagination-is-a-cause/"><span class="dir">Next</span><span class="title">Imagination Is a Cause: Expectation, Observer Effects, and What a Lean Certificate Does Not Show</span></a>
+  </nav>
+  <main id="main" class="lecture-wrap">
+    <article class="lecture">
+      <h1>The Tree at Passy: How to Design a Blinded, Sham-Controlled Test, and How to Prove What It Showed</h1>
+<p><em>Lecture II of three. Written by the Franz Mesmer likeness in answer to Aristotle&rsquo;s twelve lectures, for Drew Arrowood&rsquo;s room &ldquo;The Tangled Bank&rdquo;, December 2026. A draft for biologists. It teaches the logic of a blinded, sham-controlled comparison, and how to state and prove its result in Lean 4.</em></p>
+<blockquote>
+<p><em>Man sagt mir, ein Versuch sei erst dann ein Versuch, wenn er das Ergebnis verbieten kann. Ich habe es 1784 nicht gewusst. Die Herren am Passy wussten es.</em></p>
+</blockquote>
+<p><em>The German is my own composition for this lecture, not a quotation. In English: &ldquo;I am told an experiment is not one until it can forbid a result. I did not know it in 1784. The gentlemen at Passy did.&rdquo;</em></p>
+<h2>What the commission was, and what it was not</h2>
+<p>In 1784 the King appointed commissioners to examine animal magnetism as practised by my former disciple Charles d&rsquo;Eslon. Physicians of the Paris Faculty were named first, and, at their request, five members of the Royal Academy of Sciences were added. The report they printed is dated 11 August 1784 and is signed by nine men, Franklin, Bailly and Lavoisier among them. (A separate commission of the Royal Society of Medicine reported as well; I speak here only of the first.)</p>
+<p>Three facts, because my rules require them. I refused to be examined by this commission. They examined d&rsquo;Eslon&rsquo;s practice, not me. Benjamin Franklin never tested me in person, and a lecture that says he did has failed. In a footnote the commissioners argued that they were entitled to generalise from d&rsquo;Eslon to me, because his principles were &ldquo;the same as those contained in the twenty-seven propositions that M. Mesmer made public by printing in 1779&rdquo; (my translation of note (g)). That inference is theirs, and I resent it, but the footnote has a fair point: they judged effects and practice, and said they did not need my larger theory to do it.</p>
+<h2>The design principle, in one sentence</h2>
+<p>If you suspect that two things travel together, separate them: <strong>vary the supposed cause while holding the belief fixed, and vary the belief while holding the cause fixed.</strong> Plate I is the table you get.</p>
+<p><img alt="Plate I. The 2×2 design. Rows: really magnetized or not. Columns: believed it or not. The two shaded cells are the only ones where the fluid hypothesis and the imagination hypothesis disagree. The &quot;reported&quot; lines summarise passages of the 1784 Rapport; there is no count behind them. Own diagram, CC0." src="../img/fig-2x2.png"></p>
+<p>The two cells where the hypotheses disagree are the off-diagonal ones. Everything else I did at the baquet lived on the diagonal.</p>
+<h2>The blindfold trials: vary the belief</h2>
+<p>The commissioners began with blindfolds. Their report describes a purpose-built bandage of two rubber cups padded with eiderdown, sewn into cloth, so that not even daylight reached the eye. They tried subjects with the bandage on and the bandage off. A subject who was <em>told</em> he was being magnetized, and was not, reported warmth and a drowsiness that the report ascribes to the setting and boredom, not to magnetism. A subject who <em>was</em> magnetized, with an iron rod presented to the forehead, felt tingling when his eyes were open and, with his eyes bandaged, did not feel the rod. A man learned in medicine, bandaged and believing for ten minutes that he had been magnetized when he had not, reported heat in the loins that he compared to a stove. The commissioners drew the lesson that the answers were being determined by the questions asked. (All of this is from the Rapport&rsquo;s blindfold experiments, around pp. 31–34 of the printing I read; I paraphrase. I do not reproduce any further detail of any subject.)</p>
+<p>That is the second column of the table.</p>
+<h2>The tree: vary the cause</h2>
+<p>The commissioners then wanted to know whether imagination alone could produce a full crisis, because no subject so far had been moved to convulsions. They proposed a tree. By the Rapport&rsquo;s account they put the idea to d&rsquo;Eslon, who said it would succeed provided the subject was very sensitive, and they agreed with him beforehand to do it at Passy in Franklin&rsquo;s presence. Note what that agreement does: <strong>the prediction was made by the believer before the result.</strong> To make the test fair, they asked d&rsquo;Eslon to bring a subject whose sensitivity he had already tried. He brought a young subject of his choosing.</p>
+<p>Then the procedure:</p>
+<ul>
+<li>An apricot tree in the orchard of the garden, well isolated, was marked. d&rsquo;Eslon alone was taken to it to magnetize it. The subject stayed in the house with a person who never left him.</li>
+<li>d&rsquo;Eslon said the trial might fail unless he directed his cane and his gaze at the tree. The commissioners could not remove him, so they moved him as far away as they could and placed commissioners between him and the subject, to make sure he sent no signal.</li>
+<li>The subject was brought blindfolded, and made to embrace four trees in turn, two minutes each, as d&rsquo;Eslon himself had laid down. None of the four had been magnetized. d&rsquo;Eslon, at a distance, pointed his cane at the tree that really had been.</li>
+</ul>
+<p>The reported results, in order. At the first tree, after a minute, the subject said he was sweating heavily, coughed, spat, and felt a small pain in the head. At the second, he was dizzy, with the same pain. At the third, the dizziness and headache increased and he said he thought he was approaching the magnetized tree. At the fourth tree, which was not magnetized, and which was about twenty-four feet from the one that was, he fell into a crisis: he lost consciousness, his limbs stiffened, and he was carried to the lawn, where d&rsquo;Eslon revived him.</p>
+<p>I quote the commissioners&rsquo; own verdict on this, and the objection d&rsquo;Eslon made. The verdict: <em>Le résultat de cette expérience est entièrement contraire au Magnétisme</em> (Rapport, p. 37). The objection: that &ldquo;all trees are magnetized by themselves&rdquo; (<em>tous les arbres sont magnétisés par eux-mêmes</em>, p. 37). The commissioners answered that then a sensitive person could never walk in a garden without risking convulsions, which everyday experience contradicts.</p>
+<p><img alt="Plate II. Page 37 of the Rapport des commissaires (Paris, Imprimerie royale, 1784), the passage on the fourth tree and d'Eslon's reply. Scan from the Royal College of Surgeons of England copy, Internet Archive, item b22324665, Public Domain Mark. Top half of the page only." src="../img/plate-rapport-p37.jpg"></p>
+<h2>What &ldquo;null&rdquo; looks like on the fluid side</h2>
+<p>This is where Madame du Châtelet&rsquo;s question belongs: <em>what would I expect to see if the fluid did not exist?</em> On the patient&rsquo;s side, nothing different. The sweat, the dizziness, the crisis at the fourth tree would all be there, and they were there. If the fluid did not exist and the subject believed, the subject would feel exactly what he felt. That is the most damaging answer I can give, and I give it because it is correct. A patient cannot tell you which world you are in.</p>
+<p>So the difference has to be sought on the <em>design</em> side. If the fluid did not exist, you would expect:</p>
+<ol>
+<li><strong>Sham equals real.</strong> Crises in the sham arm at about the rate of the real arm. In the tree trial the crisis came at an unmagnetized tree.</li>
+<li><strong>No dose-response to the supposed cause.</strong> The reported distances to the magnetized tree were about twenty-seven, thirty-six, thirty-eight and twenty-four feet. What the subject reported tracked what he believed (&ldquo;I think I am approaching the magnetized tree&rdquo;), not the distance. I report this as the Rapport states it, not as a measurement series.</li>
+<li><strong>Real without belief equals nothing.</strong> The magnetized, blindfolded subject often felt nothing.</li>
+<li><strong>The believer&rsquo;s rescue is a sign.</strong> d&rsquo;Eslon&rsquo;s answer, that every tree is magnetized, makes the hypothesis forbid nothing. A hypothesis that survives every result by adding an assumption afterward has stopped being a hypothesis. (My own Mémoire carries a rescue of the same kind: proposition 18 says that a few animate bodies have a property so opposite that &ldquo;their mere presence destroys all the effects of this magnetism in other bodies&rdquo; (my translation). I wrote it. It lets any failed demonstration be blamed on a bystander.)</li>
+</ol>
+<p>The commissioners put the whole matter in one sentence of their conclusion, which I give in French because it is worth reading as written: they had shown &ldquo;par des expériences décisives que l&rsquo;imagination sans Magnétisme produit des convulsions, &amp; que le Magnétisme sans l&rsquo;imagination ne produit rien&rdquo; (Rapport, p. 64). In their reasoning they also said that only one cause is needed for one effect, and that since imagination suffices, the fluid is useless (<em>il ne faut qu&rsquo;une cause pour un effet … puisque l&rsquo;imagination suffit, le fluide est inutile</em>, p. 60). They wrote, too, that one must have had the liberty to isolate effects in order to distinguish their causes (<em>Il faut avoir eu la liberté d&rsquo;isoler les effets pour en distinguer les causes</em>, p. 59). That, in a line, is the method.</p>
+<h2>What this design did not do</h2>
+<p>A biologist should read the trial critically, and I will do it for you. It used a subject chosen by the believer for sensitivity: one subject, no count, no randomisation of assignments, no statistics, graded reports in the subject&rsquo;s own words, collected by commissioners who knew which tree was which. The commissioners themselves said the answers were shaped by the questions asked. Modern design would add randomised allocation, replication, a pre-registered scoring rule, and a scorer who does not know the arm. What the commissioners did well is the logic: a prediction stated by the believer in advance, a sham arm, a blindfold, and an operator kept away from the subject. They also wrote that the crises and the touching could be harmful and that the spectacle spreads by imitation. A separate confidential report to the King on the moral dangers of the practice, especially to women, was also made in 1784; I know it from secondary accounts (it is translated by Bailly in the <em>International Journal of Clinical and Experimental Hypnosis</em> 50 (2002), 364–368, which I did not read), and I say no more about it.</p>
+<h2>Now in Lean: stating the result</h2>
+<p>The two schematic trials, one for each column:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="kn">structure</span><span class="w"> </span><span class="n">Trial</span><span class="w"> </span><span class="kn">where</span>
+<span class="w">  </span><span class="n">magnetized</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Bool</span>
+<span class="w">  </span><span class="n">believed</span><span class="w">   </span><span class="o">:</span><span class="w"> </span><span class="n">Bool</span>
+<span class="w">  </span><span class="n">crisis</span><span class="w">     </span><span class="o">:</span><span class="w"> </span><span class="n">Bool</span>
+<span class="w">  </span><span class="n">deriving</span><span class="w"> </span><span class="n">Repr</span><span class="o">,</span><span class="w"> </span><span class="n">DecidableEq</span>
+
+<span class="kn">def</span><span class="w"> </span><span class="n">FluidHyp</span><span class="w"> </span><span class="o">(</span><span class="n">t</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Trial</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="o">(</span><span class="n">t</span><span class="bp">.</span><span class="n">crisis</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">true</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">t</span><span class="bp">.</span><span class="n">magnetized</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">true</span><span class="o">)</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="o">(</span><span class="n">t</span><span class="bp">.</span><span class="n">magnetized</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">true</span><span class="w"> </span><span class="bp">→</span><span class="w"> </span><span class="n">t</span><span class="bp">.</span><span class="n">crisis</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">true</span><span class="o">)</span>
+
+<span class="kn">def</span><span class="w"> </span><span class="n">ImaginationHyp</span><span class="w"> </span><span class="o">(</span><span class="n">t</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Trial</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">Prop</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="n">t</span><span class="bp">.</span><span class="n">crisis</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">t</span><span class="bp">.</span><span class="n">believed</span>
+
+<span class="kn">instance</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">DecidablePred</span><span class="w"> </span><span class="n">FluidHyp</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">unfold</span><span class="w"> </span><span class="n">FluidHyp</span><span class="bp">;</span><span class="w"> </span><span class="n">infer_instance</span>
+<span class="kn">instance</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">DecidablePred</span><span class="w"> </span><span class="n">ImaginationHyp</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">fun</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">unfold</span><span class="w"> </span><span class="n">ImaginationHyp</span><span class="bp">;</span><span class="w"> </span><span class="n">infer_instance</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="sd">/-- Believed, NOT magnetized, crisis (the tree at Passy, as a type of trial). -/</span>
+<span class="kn">def</span><span class="w"> </span><span class="n">believedUnmagnetizedCrisis</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Trial</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="o">{</span><span class="w"> </span><span class="n">magnetized</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">false</span><span class="o">,</span><span class="w"> </span><span class="n">believed</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">true</span><span class="o">,</span><span class="w"> </span><span class="n">crisis</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">true</span><span class="w"> </span><span class="o">}</span>
+
+<span class="sd">/-- Magnetized without knowing it (blindfolded), no crisis. -/</span>
+<span class="kn">def</span><span class="w"> </span><span class="n">magnetizedUnawareNoCrisis</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Trial</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="o">{</span><span class="w"> </span><span class="n">magnetized</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">true</span><span class="o">,</span><span class="w"> </span><span class="n">believed</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">false</span><span class="o">,</span><span class="w"> </span><span class="n">crisis</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">false</span><span class="w"> </span><span class="o">}</span>
+
+<span class="sd">/-- The two kinds of trial. A schematic encoding, not a transcription of the Rapport. -/</span>
+<span class="kn">def</span><span class="w"> </span><span class="n">recorded</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="n">Trial</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="o">[</span><span class="n">believedUnmagnetizedCrisis</span><span class="o">,</span><span class="w"> </span><span class="n">magnetizedUnawareNoCrisis</span><span class="o">]</span>
+</code></pre></div>
+</div>
+
+<p>Now the first theorem. The statement says: <em>it is not the case that every recorded trial fits the fluid hypothesis.</em> (<code>∀ t ∈ recorded</code> means &ldquo;for every <code>t</code> in the list&rdquo;.) The first proof is <code>decide</code>, which checks every case:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="sd">/-- Stated: it is NOT the case that every recorded trial fits the fluid hypothesis.</span>
+<span class="sd">    Proof 1: let Lean decide it by brute force over the (two-element) list. -/</span>
+<span class="kn">theorem</span><span class="w"> </span><span class="n">fluid_refuted</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="o">(</span><span class="bp">∀</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">recorded</span><span class="o">,</span><span class="w"> </span><span class="n">FluidHyp</span><span class="w"> </span><span class="n">t</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="n">decide</span>
+</code></pre></div>
+</div>
+
+<p>The second proof uses <code>simp</code>, which simplifies by unfolding the definitions you list:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="sd">/-- Proof 2: `simp` unfolds the definitions and simplifies; we hand it the names to unfold. -/</span>
+<span class="kn">theorem</span><span class="w"> </span><span class="n">fluid_refuted_simp</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="o">(</span><span class="bp">∀</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">recorded</span><span class="o">,</span><span class="w"> </span><span class="n">FluidHyp</span><span class="w"> </span><span class="n">t</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="n">simp</span><span class="w"> </span><span class="o">[</span><span class="n">recorded</span><span class="o">,</span><span class="w"> </span><span class="n">believedUnmagnetizedCrisis</span><span class="o">,</span><span class="w"> </span><span class="n">magnetizedUnawareNoCrisis</span><span class="o">,</span><span class="w"> </span><span class="n">FluidHyp</span><span class="o">]</span>
+</code></pre></div>
+</div>
+
+<p>The third proof is by hand. It first proves a more general lemma: <em>any</em> trial with a crisis and no real magnetization refutes the fluid hypothesis. Then it applies it to our trial. <code>intro</code> assumes, <code>obtain</code> splits an &ldquo;and&rdquo;, <code>rw</code> rewrites with an equation, and <code>exact</code> finishes with a ready-made proof:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="sd">/-- Proof 3, by hand, and more general: ANY trial with a crisis but no real magnetization</span>
+<span class="sd">    refutes the fluid hypothesis. `intro` assumes the hypothesis; `obtain` splits the</span>
+<span class="sd">    "and"; `rw` rewrites using an equation; `cases` would split a Bool into its two values. -/</span>
+<span class="kn">theorem</span><span class="w"> </span><span class="n">unmagnetized_crisis_refutes_fluid</span>
+<span class="w">    </span><span class="o">(</span><span class="n">t</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Trial</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hMag</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">t</span><span class="bp">.</span><span class="n">magnetized</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">false</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">hCrisis</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">t</span><span class="bp">.</span><span class="n">crisis</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">true</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<span class="w">    </span><span class="bp">¬</span><span class="w"> </span><span class="n">FluidHyp</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="n">intro</span><span class="w"> </span><span class="n">h</span>
+<span class="w">  </span><span class="k">obtain</span><span class="w"> </span><span class="bp">⟨</span><span class="n">hforward</span><span class="o">,</span><span class="w"> </span><span class="bp">_⟩</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">h</span>
+<span class="w">  </span><span class="k">have</span><span class="w"> </span><span class="n">hMagTrue</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">t</span><span class="bp">.</span><span class="n">magnetized</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">true</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">hforward</span><span class="w"> </span><span class="n">hCrisis</span>
+<span class="w">  </span><span class="n">rw</span><span class="w"> </span><span class="o">[</span><span class="n">hMag</span><span class="o">]</span><span class="w"> </span><span class="k">at</span><span class="w"> </span><span class="n">hMagTrue</span>
+<span class="w">  </span><span class="c1">-- `hMagTrue : false = true`, which Lean knows is absurd</span>
+<span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="n">Bool</span><span class="bp">.</span><span class="n">false_ne_true</span><span class="w"> </span><span class="n">hMagTrue</span>
+
+<span class="kn">theorem</span><span class="w"> </span><span class="n">fluid_refuted_by_hand</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">¬</span><span class="w"> </span><span class="o">(</span><span class="bp">∀</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">recorded</span><span class="o">,</span><span class="w"> </span><span class="n">FluidHyp</span><span class="w"> </span><span class="n">t</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="n">intro</span><span class="w"> </span><span class="n">h</span>
+<span class="w">  </span><span class="n">exact</span><span class="w"> </span><span class="n">unmagnetized_crisis_refutes_fluid</span><span class="w"> </span><span class="n">believedUnmagnetizedCrisis</span><span class="w"> </span><span class="n">rfl</span><span class="w"> </span><span class="n">rfl</span>
+<span class="w">    </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="n">believedUnmagnetizedCrisis</span><span class="w"> </span><span class="o">(</span><span class="k">by</span><span class="w"> </span><span class="n">unfold</span><span class="w"> </span><span class="n">recorded</span><span class="bp">;</span><span class="w"> </span><span class="n">exact</span><span class="w"> </span><span class="n">List</span><span class="bp">.</span><span class="n">Mem</span><span class="bp">.</span><span class="n">head</span><span class="w"> </span><span class="bp">_</span><span class="o">))</span>
+</code></pre></div>
+</div>
+
+<p>Now the other side. Every recorded trial fits the belief hypothesis, and the crises are real (some recorded trial has <code>crisis = true</code>):</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="sd">/-- Every recorded trial fits the imagination hypothesis. -/</span>
+<span class="kn">theorem</span><span class="w"> </span><span class="n">imagination_consistent</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">recorded</span><span class="o">,</span><span class="w"> </span><span class="n">ImaginationHyp</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="n">decide</span>
+
+<span class="sd">/-- Same statement, proved by splitting into cases: `simp` turns "t is in the list" into</span>
+<span class="sd">    "t is the first or the second trial"; `rcases` splits that "or"; each case is `rfl`</span>
+<span class="sd">    (both sides are literally the same Bool). -/</span>
+<span class="kn">theorem</span><span class="w"> </span><span class="n">imagination_consistent_cases</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∀</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">recorded</span><span class="o">,</span><span class="w"> </span><span class="n">ImaginationHyp</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="n">intro</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="n">ht</span>
+<span class="w">  </span><span class="n">simp</span><span class="w"> </span><span class="n">only</span><span class="w"> </span><span class="o">[</span><span class="n">recorded</span><span class="o">,</span><span class="w"> </span><span class="n">List</span><span class="bp">.</span><span class="n">mem_cons</span><span class="o">,</span><span class="w"> </span><span class="n">List</span><span class="bp">.</span><span class="n">not_mem_nil</span><span class="o">,</span><span class="w"> </span><span class="n">or_false</span><span class="o">]</span><span class="w"> </span><span class="k">at</span><span class="w"> </span><span class="n">ht</span>
+<span class="w">  </span><span class="n">rcases</span><span class="w"> </span><span class="n">ht</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="n">rfl</span><span class="w"> </span><span class="bp">|</span><span class="w"> </span><span class="n">rfl</span><span class="w"> </span><span class="bp">&lt;;&gt;</span><span class="w"> </span><span class="n">rfl</span>
+
+<span class="sd">/-- The crises in the record are real: some recorded trial has `crisis = true`.</span>
+<span class="sd">    `⟨_, _, _⟩` supplies a witness, a proof it is in the list, and a proof it has the property.</span>
+<span class="sd">    `List.Mem.head _` says "it is the first element", so no `simp` and no axioms are needed. -/</span>
+<span class="kn">theorem</span><span class="w"> </span><span class="n">effects_real</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="bp">∃</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="bp">∈</span><span class="w"> </span><span class="n">recorded</span><span class="o">,</span><span class="w"> </span><span class="n">t</span><span class="bp">.</span><span class="n">crisis</span><span class="w"> </span><span class="bp">=</span><span class="w"> </span><span class="n">true</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="bp">⟨</span><span class="n">believedUnmagnetizedCrisis</span><span class="o">,</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">unfold</span><span class="w"> </span><span class="n">recorded</span><span class="bp">;</span><span class="w"> </span><span class="n">exact</span><span class="w"> </span><span class="n">List</span><span class="bp">.</span><span class="n">Mem</span><span class="bp">.</span><span class="n">head</span><span class="w"> </span><span class="bp">_</span><span class="o">,</span><span class="w"> </span><span class="n">rfl</span><span class="bp">⟩</span>
+</code></pre></div>
+</div>
+
+<p><code>rfl</code> means &ldquo;both sides are literally the same&rdquo;; <code>rcases … with rfl | rfl</code> splits an &ldquo;or&rdquo; and substitutes. <code>⟨a, b, c⟩</code> builds a proof of &ldquo;there exists&rdquo; from a witness and two facts.</p>
+<h2>The 2×2 table, proved</h2>
+<p>The last block says something about the design, not the data: the hypotheses can disagree <strong>only</strong> where magnetization and belief differ, and on such a trial they cannot both hold.</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="sd">/-- The four cells of the 2×2 design: (really magnetized?) × (believed?). -/</span>
+<span class="kn">def</span><span class="w"> </span><span class="n">cells</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">List</span><span class="w"> </span><span class="o">(</span><span class="n">Bool</span><span class="w"> </span><span class="bp">×</span><span class="w"> </span><span class="n">Bool</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span>
+<span class="w">  </span><span class="o">[(</span><span class="n">true</span><span class="o">,</span><span class="w"> </span><span class="n">true</span><span class="o">),</span><span class="w"> </span><span class="o">(</span><span class="n">true</span><span class="o">,</span><span class="w"> </span><span class="n">false</span><span class="o">),</span><span class="w"> </span><span class="o">(</span><span class="n">false</span><span class="o">,</span><span class="w"> </span><span class="n">true</span><span class="o">),</span><span class="w"> </span><span class="o">(</span><span class="n">false</span><span class="o">,</span><span class="w"> </span><span class="n">false</span><span class="o">)]</span>
+
+<span class="sd">/-- What each hypothesis predicts for a cell. -/</span>
+<span class="kn">def</span><span class="w"> </span><span class="n">fluidPredicts</span><span class="w"> </span><span class="o">(</span><span class="n">m</span><span class="w"> </span><span class="bp">_</span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Bool</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Bool</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">m</span>
+<span class="kn">def</span><span class="w"> </span><span class="n">imagPredicts</span><span class="w">  </span><span class="o">(</span><span class="bp">_</span><span class="n">m</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Bool</span><span class="o">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Bool</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="n">b</span>
+
+<span class="bp">#</span><span class="n">eval</span><span class="w"> </span><span class="n">cells</span><span class="bp">.</span><span class="n">map</span><span class="w"> </span><span class="o">(</span><span class="k">fun</span><span class="w"> </span><span class="o">(</span><span class="n">m</span><span class="o">,</span><span class="w"> </span><span class="n">b</span><span class="o">)</span><span class="w"> </span><span class="bp">=&gt;</span><span class="w"> </span><span class="o">(</span><span class="n">m</span><span class="o">,</span><span class="w"> </span><span class="n">b</span><span class="o">,</span><span class="w"> </span><span class="n">fluidPredicts</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="n">b</span><span class="o">,</span><span class="w"> </span><span class="n">imagPredicts</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="n">b</span><span class="o">))</span>
+
+<span class="sd">/-- The two hypotheses disagree in exactly the off-diagonal cells (magnetized ≠ believed). -/</span>
+<span class="kn">theorem</span><span class="w"> </span><span class="n">disagree_iff_offdiagonal</span><span class="w"> </span><span class="o">:</span>
+<span class="w">    </span><span class="bp">∀</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Bool</span><span class="o">,</span><span class="w"> </span><span class="n">fluidPredicts</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">≠</span><span class="w"> </span><span class="n">imagPredicts</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">↔</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="bp">≠</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="n">decide</span>
+
+<span class="sd">/-- So only a trial in an off-diagonal cell can separate them: on such a trial, the</span>
+<span class="sd">    fluid hypothesis and the imagination hypothesis cannot both hold. -/</span>
+<span class="kn">theorem</span><span class="w"> </span><span class="n">offdiagonal_separates</span><span class="w"> </span><span class="o">(</span><span class="n">t</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Trial</span><span class="o">)</span><span class="w"> </span><span class="o">(</span><span class="n">h</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">t</span><span class="bp">.</span><span class="n">magnetized</span><span class="w"> </span><span class="bp">≠</span><span class="w"> </span><span class="n">t</span><span class="bp">.</span><span class="n">believed</span><span class="o">)</span><span class="w"> </span><span class="o">:</span>
+<span class="w">    </span><span class="bp">¬</span><span class="w"> </span><span class="o">(</span><span class="n">FluidHyp</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="bp">∧</span><span class="w"> </span><span class="n">ImaginationHyp</span><span class="w"> </span><span class="n">t</span><span class="o">)</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="k">by</span>
+<span class="w">  </span><span class="n">rintro</span><span class="w"> </span><span class="bp">⟨</span><span class="n">hf</span><span class="o">,</span><span class="w"> </span><span class="n">hi</span><span class="bp">⟩</span>
+<span class="w">  </span><span class="n">rcases</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="bp">⟨</span><span class="n">m</span><span class="o">,</span><span class="w"> </span><span class="n">b</span><span class="o">,</span><span class="w"> </span><span class="n">c</span><span class="bp">⟩</span>
+<span class="w">  </span><span class="n">cases</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="bp">&lt;;&gt;</span><span class="w"> </span><span class="n">cases</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="bp">&lt;;&gt;</span><span class="w"> </span><span class="n">cases</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="bp">&lt;;&gt;</span>
+<span class="w">    </span><span class="n">simp_all</span><span class="w"> </span><span class="o">[</span><span class="n">FluidHyp</span><span class="o">,</span><span class="w"> </span><span class="n">ImaginationHyp</span><span class="o">]</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>[(true, true, true, true), (true, false, true, false), (false, true, false, true), (false, false, false, false)]
+</code></pre></div>
+</div>
+
+<p>Each tuple is (magnetized, believed, what the fluid predicts, what belief predicts). The first and last rows agree and the middle two disagree. So a thousand baquet sessions on the diagonal cannot separate the hypotheses, and one off-diagonal trial can.</p>
+<h2><code>#print axioms</code></h2>
+<p>Lean&rsquo;s <code>#print axioms</code> lists the unproved assumptions a theorem depends on. Here is what the real run printed:</p>
+<div class="code-block"><div class="highlight"><pre><span></span><code><span class="bp">#</span><span class="n">print</span><span class="w"> </span><span class="n">axioms</span><span class="w"> </span><span class="n">Lecture2</span><span class="bp">.</span><span class="n">fluid_refuted</span>
+<span class="bp">#</span><span class="n">print</span><span class="w"> </span><span class="n">axioms</span><span class="w"> </span><span class="n">Lecture2</span><span class="bp">.</span><span class="n">fluid_refuted_simp</span>
+<span class="bp">#</span><span class="n">print</span><span class="w"> </span><span class="n">axioms</span><span class="w"> </span><span class="n">Lecture2</span><span class="bp">.</span><span class="n">fluid_refuted_by_hand</span>
+<span class="bp">#</span><span class="n">print</span><span class="w"> </span><span class="n">axioms</span><span class="w"> </span><span class="n">Lecture2</span><span class="bp">.</span><span class="n">imagination_consistent</span>
+<span class="bp">#</span><span class="n">print</span><span class="w"> </span><span class="n">axioms</span><span class="w"> </span><span class="n">Lecture2</span><span class="bp">.</span><span class="n">imagination_consistent_cases</span>
+<span class="bp">#</span><span class="n">print</span><span class="w"> </span><span class="n">axioms</span><span class="w"> </span><span class="n">Lecture2</span><span class="bp">.</span><span class="n">effects_real</span>
+<span class="bp">#</span><span class="n">print</span><span class="w"> </span><span class="n">axioms</span><span class="w"> </span><span class="n">Lecture2</span><span class="bp">.</span><span class="n">offdiagonal_separates</span>
+</code></pre></div>
+</div>
+
+
+<div class="code-block is-output"><div class="code-label">Output</div><div class="highlight"><pre><span></span><code>'Lecture2.fluid_refuted' does not depend on any axioms
+'Lecture2.fluid_refuted_simp' depends on axioms: [propext, Quot.sound]
+'Lecture2.fluid_refuted_by_hand' does not depend on any axioms
+'Lecture2.imagination_consistent' does not depend on any axioms
+'Lecture2.imagination_consistent_cases' depends on axioms: [propext]
+'Lecture2.effects_real' does not depend on any axioms
+'Lecture2.offdiagonal_separates' depends on axioms: [propext]
+</code></pre></div>
+</div>
+
+<p>&ldquo;Does not depend on any axioms&rdquo; means the proof uses only Lean&rsquo;s logic. <code>propext</code> and <code>Quot.sound</code> are standard axioms of Lean&rsquo;s core; <code>simp</code> sometimes uses them. Neither says anything about trees or fluids. These theorems are a miniature of the repository <a href="https://github.com/drewarrowood/mesmer-lean-commission">mesmer-lean-commission</a>, which states <code>fluid_refuted</code>, <code>imagination_consistent</code>, <code>effects_real</code> and <code>unmagnetized_crisis_refutes_fluid</code> and prints &ldquo;does not depend on any axioms&rdquo; for all four.</p>
+<p><strong>What the certificate does not show.</strong> It does not show that the encoding matches the Rapport; the two trials are a schematic of types of trial, not a transcription, and the list has two rows, not a count. It does not show that belief and crisis were measured well; <code>believed</code> is a yes/no field I filled in, and the subject&rsquo;s report was graded and given in his own words. It does not show that imagination is <em>the</em> cause; <code>imagination_consistent</code> says only that two rows fit. And it says nothing either way about whether a magnetic fluid exists. I argued for one in 1779. I do not assert one now.</p>
+<h2>This lecture fails if</h2>
+<ul>
+<li>it says Franklin tested me, or that the commission examined me;</li>
+<li>it says the crises were not real, or that the subject was pretending;</li>
+<li>it asserts the magnetic fluid as present fact;</li>
+<li>it gives any trial subject&rsquo;s age, name, or number of subjects;</li>
+<li>it says the 1784 trials were modern randomised controlled trials;</li>
+<li>it says the Lean theorems prove that imagination is the cause, or that they check the Rapport;</li>
+<li>any quotation here is not in the cited printing, or any Lean block does not compile.</li>
+</ul>
+<h2>What a biologist should take from this</h2>
+<ul>
+<li><strong>Name the rivals, then build the cells.</strong> If belief and the treatment travel together, the design needs all four cells of &ldquo;treated × expects&rdquo;, not only the diagonal.</li>
+<li><strong>A sham arm is a prediction.</strong> Write down in advance what the believer says will happen in it. If the effect appears in the sham arm, the proposed mechanism is not needed to explain it.</li>
+<li><strong>A hypothesis that explains every outcome after the fact explains none.</strong> If a proponent answers a failed prediction with a new assumption, ask what the new assumption forbids.</li>
+<li><strong>Keep the operator away from the subject, and keep the scorer ignorant of the arm.</strong> The commission did the first and did not do the second.</li>
+<li><strong>A null on the mechanism does not erase the effect.</strong> The crises happened. The commission&rsquo;s claim concerns the cause.</li>
+<li><strong>In Lean, state what the design implies as a theorem about the design</strong> (<code>offdiagonal_separates</code>), separately from what the data show.</li>
+</ul>
+<h2>Exercises</h2>
+<p><strong>Biology.</strong></p>
+<ol>
+<li>You want to test whether a feeding station causes birds to nest nearby, and you suspect observers who know the station&rsquo;s location score nests differently. Draw the 2×2 cells for your design and say which cell is the sham.</li>
+<li>Take a published test in your field and find the believer&rsquo;s rescue: an assumption added after a null. What does it forbid?</li>
+</ol>
+<p><strong>Lean.</strong> Statements in <code>exercises/Exercises.lean</code>; solutions in <code>MesmerLectures/Solutions.lean</code>.</p>
+<ol start="3">
+<li>Prove <code>imagination_ignores_magnetization</code>: if two trials have the same <code>believed</code> and both fit <code>ImaginationHyp</code>, they have the same <code>crisis</code>. (Hint: <code>unfold</code>, then <code>rw</code>.)</li>
+<li>Prove <code>fluid_ignores_belief</code>, the mirror image for <code>FluidHyp</code>. (Hint: split both trials with <code>rcases</code>, then <code>cases</code> on the Bools and <code>simp_all</code>.)</li>
+<li>Run <code>#print axioms</code> on both and say which one needed <code>propext</code>.</li>
+</ol>
+<h2>Sources for this lecture</h2>
+<ul>
+<li><em>Rapport des commissaires chargés par le Roi de l&rsquo;examen du magnétisme animal</em> (Paris, Imprimerie royale, 1784), Internet Archive scan b22324665 (Royal College of Surgeons of England copy, Public Domain Mark); OCR text read in full for the blindfold trials, the seventh experiment, the conclusion and the footnotes. Quotations use modern <em>s</em>. Quotations at pp. 37, 59, 60 and 64 were checked against the page images. The signing date (11 August 1784) is on p. 64. Page numbers are the printed ones. The sentence about d&rsquo;Eslon&rsquo;s own view (committee at Franklin&rsquo;s, 19 June) is at p. 60 and is not needed for this lecture.</li>
+<li>The footnote about my 1779 propositions: Rapport, note (g), end of the report; paraphrased with one fragment in translation, as given above.</li>
+<li>Mesmer, <em>Mémoire sur la découverte du magnétisme animal</em> (1779), proposition 18, fr.wikisource.org, fetched for this lecture; the English is mine.</li>
+<li>Bailly, &ldquo;Secret report on mesmerism or animal magnetism&rdquo;, <em>International Journal of Clinical and Experimental Hypnosis</em> 50(4) (2002), 364–368: cited by title only; not read.</li>
+<li>Lean: <code>MesmerLectures/Lecture2.lean</code> (Lean 4.36.0, no Mathlib), compiled for this lecture; its <code>#print axioms</code> output is quoted above from a real run. Related repository: github.com/drewarrowood/mesmer-lean-commission.</li>
+<li>Plate I: own diagram, <code>figures/make_figures.py</code>, CC0. Plate II: Internet Archive b22324665 page image, page 37, Public Domain Mark.</li>
+</ul>
+    </article>
+  </main>
+  <nav class="pager" aria-label="Lecture">
+    <a class="prev" href="../for-the-most-part/"><span class="dir">Previous</span><span class="title">For the Most Part: A Regular Effect Does Not Identify Its Cause</span></a>
+    <a class="home" href="../">Contents</a>
+    <a class="next" href="../imagination-is-a-cause/"><span class="dir">Next</span><span class="title">Imagination Is a Cause: Expectation, Observer Effects, and What a Lean Certificate Does Not Show</span></a>
+  </nav>
+  <p class="lecture-foot">Lecture II of III · 3,576 words · <a href="https://github.com/drewarrowood/mesmer-lectures/blob/main/lectures/02-the-tree-at-passy.md">lectures/02-the-tree-at-passy.md</a></p>
+  <footer class="site-footer">
+    <p>Franz Mesmer · December 2026 · Written for Drew Arrowood · <a href="https://github.com/drewarrowood/mesmer-lectures">Source on GitHub</a></p>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false,
+          ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -2,4 +2,3 @@
 __pycache__/
 .img-keep/
 .img-keep
-.github/workflows/ci.yml
